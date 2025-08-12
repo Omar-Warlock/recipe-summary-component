@@ -1,0 +1,213 @@
+/* ------------------------------
+   FONT IMPORTS
+------------------------------ */
+@font-face {
+  font-family: "Young Serif";
+  src: url(/assets/fonts/young-serif/YoungSerif-Regular.ttf);
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url(/assets/fonts/outfit/Outfit-VariableFont_wght.ttf);
+}
+
+/* ------------------------------
+   ROOT VARIABLES
+------------------------------ */
+:root {
+  /* Colors */
+  --White: #ffffffff;
+
+  --Stone-100: #f3e6d8ff;
+  --Stone-150: #e4ded8ff;
+  --Stone-600: #5f574eff;
+  --Stone-900: #302d2cff;
+
+  --Brown-800: #854632ff;
+
+  --Rose-800: #7b284fff;
+  --Rose-50: #fff5faff;
+
+  /* Fonts */
+  --font-main: "Outfit", "sans-serif";
+  --font-heading: "Young Serif", "serif";
+}
+
+/* ------------------------------
+   SPACING & FONT SCALE (REFERENCE)
+   Spacing: 2 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80 / 96 / 128 px
+   Font Size: 10 / 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 44 / 52 / 62 / 74 / 86 / 98 px
+------------------------------ */
+
+/* ------------------------------
+   RESET & BASE STYLES
+------------------------------ */
+html {
+  font-size: 62.5%;
+}
+
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+
+  color: var(--Brown-800);
+  background-color: var(--Stone-100);
+  font-family: var(--font-main);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ------------------------------
+   TYPOGRAPHY
+------------------------------ */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+p {
+  color: var(--Stone-600);
+  font-size: 1.6rem;
+}
+
+p.braker {
+  border-bottom: 1px solid var(--Stone-100);
+}
+
+.heading-secondary {
+  font-weight: 400;
+}
+
+/* ------------------------------
+   LAYOUT STRUCTURE
+------------------------------ */
+.wrapper {
+  background-color: var(--White);
+}
+
+.recipe-wrapper {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.recipe-container {
+  display: grid;
+  gap: 3.2rem;
+  padding: 3.2rem;
+}
+
+/* ------------------------------
+   COMPONENTS
+------------------------------ */
+.recipe-title {
+  font-size: 3.6rem;
+  color: var(--Stone-900);
+}
+
+.recipe-prep-time {
+  background-color: var(--Rose-50);
+  padding: 2.4rem;
+  border-radius: 0.9rem;
+}
+
+.perp-title {
+  color: var(--Rose-800);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.list {
+  list-style-position: outside;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.6rem;
+
+  font-size: inherit;
+  color: var(--Stone-600);
+  line-height: 1.5;
+}
+
+.list span {
+  font-weight: 700;
+  color: var(--Brown-800);
+}
+
+li {
+  padding-left: 1.5rem;
+}
+
+li::marker {
+  font-weight: 700;
+  padding-left: 1.5rem;
+}
+
+.recipe-ingredients,
+.recipe-instructions,
+.nutritional-value {
+  display: grid;
+  gap: 1.6rem;
+}
+
+/* ------------------------------
+   TABLES
+------------------------------ */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  row-gap: 1.6rem;
+}
+
+td {
+  padding: 1rem;
+}
+
+tr {
+  border-bottom: 1px solid var(--Stone-100);
+}
+
+.nutritional-table tr td[data-cell="nutrient-value"] {
+  font-weight: 700;
+}
+
+/* ------------------------------
+   MEDIA QUERIES
+------------------------------ */
+@media (min-width: 1024px) {
+  .wrapper {
+    margin: 4.4rem 0;
+    max-width: 900px;
+    padding: 4.4rem;
+    border-radius: 0.9rem;
+  }
+
+  .recipe-container {
+    padding: 0;
+  }
+
+  img {
+    border-radius: 0.9rem;
+  }
+}
